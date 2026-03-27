@@ -1,0 +1,257 @@
+/* ===========================
+   PROFIL DE MARGOT — style.css
+   Pastel · Chic · Girly
+   =========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+
+/* ── Variables ── */
+:root {
+  --rose:       #F2C4CE;
+  --blush:      #FAE0E4;
+  --mauve:      #D4A5B5;
+  --lavender:   #E8DDEF;
+  --sage:       #D6E4DC;
+  --cream:      #FDF8F5;
+  --warm-white: #FFFAF8;
+  --text:       #4A3540;
+  --text-light: #8C6D7A;
+  --border:     rgba(212, 165, 181, 0.3);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  background-color: var(--warm-white);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Texture douce en fond */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 10% 20%, rgba(242, 196, 206, 0.3) 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 80%, rgba(214, 228, 220, 0.3) 0%, transparent 55%),
+    radial-gradient(ellipse at 60% 10%, rgba(232, 221, 239, 0.25) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Wrapper ── */
+body > * { position: relative; z-index: 1; }
+
+/* ── En-tête h1 ── */
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 300;
+  font-style: italic;
+  text-align: center;
+  padding: 3.5rem 1.5rem 0.4rem;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+
+/* Ligne décorative sous le h1 */
+h1::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--mauve), transparent);
+  margin: 0.8rem auto 0;
+}
+
+/* ── Photo de profil ── */
+img {
+  display: block;
+  margin: 2rem auto;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--rose);
+  outline: 6px solid var(--blush);
+  outline-offset: 4px;
+  box-shadow: 0 8px 30px rgba(212, 165, 181, 0.25);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 14px 40px rgba(212, 165, 181, 0.4);
+}
+
+/* ── Texte intro ── */
+body > p {
+  max-width: 500px;
+  margin: 0 auto 1.2rem;
+  text-align: center;
+  font-size: 0.97rem;
+  line-height: 1.9;
+  color: var(--text-light);
+  padding: 0 2rem;
+}
+
+/* ── Lien LinkedIn ── */
+body > a {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 3.5rem;
+  padding: 0.65rem 2.2rem;
+  border-radius: 50px;
+  border: 1px solid var(--mauve);
+  background: transparent;
+  color: var(--text);
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+body > a:hover {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: var(--text);
+  box-shadow: 0 6px 20px rgba(242, 196, 206, 0.5);
+}
+
+/* ── Titres de sections ── */
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  font-style: italic;
+  max-width: 620px;
+  margin: 2.4rem auto 0.8rem;
+  padding: 0 2rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+/* ── Cartes de section ── */
+h2 + p {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 1.4rem 2rem;
+  background: rgba(255, 250, 248, 0.75);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--text-light);
+  backdrop-filter: blur(6px);
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+h2 + p:hover {
+  background: rgba(242, 196, 206, 0.12);
+  border-color: rgba(212, 165, 181, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Accents de couleur pastel par section */
+h2:nth-of-type(1)      { color: #B08A9A; } /* Équitation */
+h2:nth-of-type(1) + p  { border-left: 3px solid var(--rose); }
+
+h2:nth-of-type(2)      { color: #8AA8B0; } /* Voyages */
+h2:nth-of-type(2) + p  { border-left: 3px solid #C5DDE3; }
+
+h2:nth-of-type(3)      { color: #9B8BB5; } /* Musique */
+h2:nth-of-type(3) + p  { border-left: 3px solid var(--lavender); }
+
+h2:nth-of-type(4)      { color: #A8A07A; } /* Finance */
+h2:nth-of-type(4) + p  { border-left: 3px solid #E8E0C4; }
+
+h2:nth-of-type(5)      { color: var(--text); } /* Suivez-moi */
+
+/* ── Réseaux sociaux ── */
+ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  max-width: 620px;
+  margin: 1.4rem auto 5rem;
+  padding: 0 2rem;
+}
+
+ul li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  font-size: 1.2rem;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  background: var(--warm-white);
+  color: var(--text-light);
+  transition: transform 0.3s ease, background 0.3s ease,
+              border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+/* Snapchat */
+ul li:nth-child(1) a:hover {
+  background: #FFF8D4;
+  border-color: #EDD97A;
+  color: #8A7420;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(237, 217, 122, 0.3);
+}
+
+/* Instagram */
+ul li:nth-child(2) a:hover {
+  background: #FDE8EF;
+  border-color: #F4A7C3;
+  color: #B5365F;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(244, 167, 195, 0.3);
+}
+
+/* TikTok */
+ul li:nth-child(3) a:hover {
+  background: #F0EEFA;
+  border-color: #C4B4EE;
+  color: #6B46C1;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(196, 180, 238, 0.3);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb {
+  background: var(--rose);
+  border-radius: 10px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  h1 { font-size: 1.9rem; padding-top: 2.5rem; }
+  img { width: 125px; height: 125px; }
+  h2 { font-size: 1.25rem; }
+  body > a { font-size: 0.78rem; padding: 0.6rem 1.8rem; }
+  ul { gap: 1rem; }
+  ul li a { width: 44px; height: 44px; font-size: 1.1rem; }
+}
